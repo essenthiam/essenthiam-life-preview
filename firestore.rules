@@ -8,22 +8,63 @@ service cloud.firestore {
       return owner(uid) &&
         get(/databases/$(database)/documents/previewAccess/$(uid)).data.active == true;
     }
-    function payload(limit) {
-      let fields = request.resource.data;
-      return fields.keys().hasOnly(['payload']) &&
-        fields.payload is string && fields.payload.size() > 0 && fields.payload.size() <= limit;
-    }
     match /previewAccess/{uid} {
       allow get: if owner(uid);
     }
     match /preview/v51/vaults/{uid} {
+      function root() {
+        return /databases/$(database)/documents/preview/v51/vaults/$(uid);
+      }
+      function wrapped(s) {
+        // Concatenated salt (16 bytes), IV (12) and encrypted secret with tag (48).
+        return s is string && s.size() == 104 &&
+          s.matches('[A-Za-z0-9+/]{22}==[A-Za-z0-9+/]{80}');
+      }
+      function envelope(d) {
+        return d.keys().hasOnly(['schema','revision','previous','nonce','password','recovery',
+          'salt','iv','length','digest']) &&
+          d.schema == 4 && d.revision is int && d.revision > 0 &&
+          d.nonce.matches('[a-f0-9]{32}') && d.previous != d.nonce &&
+          d.length is int && d.length >= 24 && d.length <= 5400000 && d.length % 4 == 0 &&
+          d.digest.matches('[A-Za-z0-9+/]{43}=') &&
+          d.salt.matches('[A-Za-z0-9+/]{22}==') && d.iv.matches('[A-Za-z0-9+/]{16}') &&
+          wrapped(d.password) && wrapped(d.recovery);
+      }
+      function slot(d, id, offset) {
+        let path = /databases/$(database)/documents/preview/v51/vaults/$(uid)/chunks/$(id);
+        return d.length > offset
+          ? getAfter(path).data.revision == d.revision
+          : !existsAfter(path);
+      }
+      function complete(d) {
+        return envelope(d) && slot(d,'0',0) && slot(d,'1',900000) &&
+          slot(d,'2',1800000) && slot(d,'3',2700000) &&
+          slot(d,'4',3600000) && slot(d,'5',4500000);
+      }
       allow get: if enabled(uid);
-      allow create, update: if enabled(uid) && payload(600000)
-        && request.resource.data.payload.matches('[{]"format":[23],.*[}]');
+      allow create: if enabled(uid) && request.resource.data.revision == 1 &&
+        request.resource.data.previous == '' && complete(request.resource.data);
+      allow update: if enabled(uid) &&
+        request.resource.data.revision == resource.data.revision + 1 &&
+        request.resource.data.previous == resource.data.nonce && complete(request.resource.data);
       match /chunks/{part} {
-        allow get: if enabled(uid);
-        allow create: if enabled(uid) && part.matches('[0-9a-f]{32}-[0-8]') && payload(600000);
-        allow delete: if enabled(uid) && part.matches('[0-9a-f]{32}-[0-8]');
+        function moving(d) {
+          return part.matches('[0-5]') &&
+            (!exists(root()) || d.revision == get(root()).data.revision + 1);
+        }
+        function fragment(d, c) {
+          let remaining = d.length - int(part) * 900000;
+          return moving(d) && c.keys().hasOnly(['revision','payload','digest']) &&
+            c.revision is int && c.revision == d.revision && c.payload is bytes && c.digest is bytes && c.digest == hashing.sha256(c.payload) &&
+            remaining > 0 && c.payload.size() >= (remaining > 900000 ? 675000 : remaining * 3 / 4 - 2) &&
+            c.payload.size() <= (remaining > 900000 ? 675000 : remaining * 3 / 4);
+        }
+        function obsolete(d) {
+          return moving(d) && int(part) * 900000 >= d.length;
+        }
+        allow get: if enabled(uid) && part.matches('[0-5]');
+        allow create, update: if enabled(uid) && fragment(getAfter(root()).data,request.resource.data);
+        allow delete: if enabled(uid) && obsolete(getAfter(root()).data);
       }
     }
   }

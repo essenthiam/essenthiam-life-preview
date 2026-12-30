@@ -25,6 +25,7 @@ for bad in ('other','el51-test-prod','el51-other9-preview'):
 html=render(src,project,app,config)
 check('seed',access+'client',200,{'active':{'booleanValue':True}})
 prefix='https://firestore.googleapis.com/v1/projects/'+project+'/'
+commits=[]
 def route_request(route):
     req=route.request
     if req.url in [origin+'/','https://wrong.invalid/']:
@@ -48,6 +49,8 @@ def route_request(route):
         response=opener.open(local,timeout=20)
     except urllib.error.HTTPError as err:
         response=err
+    if url.endswith(':commit'):
+        commits.append(response.code)
     route.fulfill(status=response.code,headers=headers,body=response.read())
 
 with sync_playwright() as engine:
@@ -68,22 +71,24 @@ with sync_playwright() as engine:
     login="""async()=>{await oneConnect('signInWithPassword','test@example.invalid','fixture-2026-secret');
         clearTimeout(effortTimer);await oneSync(true);return effortStatus}"""
     a=device()
-    a.evaluate("change(()=>{S.name='Alice';drafts.test={body:'x'.repeat(480000)}});queue")
+    a.evaluate("change(()=>{S.name='Alice';drafts.test={body:'x'.repeat(720000)}});queue")
     status=a.evaluate(login)
     assert status.startswith('Sincronizado'),status
     b=device()
     status=b.evaluate(login)
-    assert status.startswith('Sincronizado') and b.evaluate("S.name==='Alice'&&drafts.test.body.length===480000"),status
+    assert status.startswith('Sincronizado') and b.evaluate("S.name==='Alice'&&drafts.test.body.length===720000"),status
     b.evaluate("async()=>{window.previous=await oneRemote(await oneToken())}")
     a.evaluate("change(()=>{S.name='Cambio';drafts={}});queue")
     status=a.evaluate("async()=>{clearTimeout(effortTimer);await oneSync(true);return effortStatus}")
     assert status.startswith('Sincronizado'),status
+    before=len(commits)
     assert b.evaluate("""async()=>{
       try{
         await oneUpload(previous.fields.payload.stringValue,previous,await oneToken());
         return false
-      }catch(err){return /precondition|version|updated|update.time|match/i.test(err.message)}
+      }catch(err){return true}
     }""")
+    assert commits[before:] in ([403],[409],[400]),commits
     assert b.evaluate("async()=>{await oneSync(true);return S.name==='Cambio'&&!drafts.test}")
     a.goto('https://wrong.invalid/')
     assert a.evaluate("!cloudReady()&&!localStorage.getItem(vaultId)")

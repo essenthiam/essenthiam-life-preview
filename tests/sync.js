@@ -5,8 +5,9 @@ async state=>{
  try{
   oneToken=async()=>'test';
   oneSession={localId:'fixture'};
-  oneWrap={format:2,wrap:{password:{},recovery:{}}};
   oneKeyPhrase=b64(randomBytes());
+  const key=await oneWrapSecret(oneKeyPhrase,'test','fixture');
+  oneWrap={format:2,wrap:{password:key,recovery:key}};
   window.fetch=async url=>{
    let data=url.includes('/chunks/')?parts.get(url.split('/').pop()):doc;
    return data?Response.json(data):new Response(null,{status:404})
@@ -30,8 +31,8 @@ async state=>{
   const external=async fn=>{
    const data=await remoteData();fn(data.state);
    const salt=randomBytes(16),k=await derive(oneKeyPhrase,salt);
-   doc.fields.payload.stringValue=JSON.stringify({...oneWrap,data:await seal(k,salt,data)});
-   doc.updateTime=String(++seq)
+   await oneUpload(JSON.stringify({...oneWrap,data:await seal(k,salt,data)}),await oneRemote('test'),'test');
+   commits--
   };
   await external(s=>s.name='Remoto');
   S.journal[0].body='Local';await save();clearTimeout(effortTimer);
@@ -44,11 +45,12 @@ async state=>{
   window.confirm=()=>false;await oneSync(true);
   assert(commits===2&&(await remoteData()).state.name==='Otro','cancel');
   assert(sanctuaryThreeWay([{id:'1',x:1}],[],[{id:'1',x:2}]).conflicts.length,'delete/edit');
-  const large=JSON.stringify({format:2,data:'A'.repeat(700000)});
-  await oneUpload(large,doc,'test');
+  const salt=randomBytes(16),k=await derive(oneKeyPhrase,salt);
+  const large=JSON.stringify({...oneWrap,data:await seal(k,salt,{state,drafts:{test:{body:'A'.repeat(720000)}}})});
+  await oneUpload(large,await oneRemote('test'),'test');
   assert(parts.size===2&&(await oneRemote('test')).fields.payload.stringValue===large,'chunks');
   oneRemoteCache=null;
-  parts.values().next().value.fields.payload.stringValue='x';
+  parts.values().next().value.fields.payload.bytesValue='x';
   let rejected=false;
   try{await oneRemote('test')}catch{rejected=true}
   assert(rejected,'incomplete');

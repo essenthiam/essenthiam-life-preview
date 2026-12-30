@@ -54,7 +54,7 @@ with sync_playwright() as engine:
     e("caches.open('essenthiam-preview-51:other:rc1').then(()=>true)")
     Quiet.legacy=False
     e('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    until("async()=> (await caches.keys()).includes('essenthiam-preview-51:'+location.origin+'/:rc3') && !(await caches.keys()).includes('essenthiam-preview-51-rc1')")
+    until("async()=> (await caches.keys()).includes('essenthiam-preview-51:'+location.origin+'/:rc4') && !(await caches.keys()).includes('essenthiam-preview-51-rc1')")
     p.reload()
     p.fill('#vp','Incorrecta-2026')
     p.click('#vaultform button')

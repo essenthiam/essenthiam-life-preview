@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GojK0I92MHJu/aRt0K1VjVMk8DBzyWETA2bxXxGo9+8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.weather.gov; manifest-src 'self'; worker-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#49333e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Essenthiam"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><title>Essenthiam Life</title><style>
+<!doctype html><html lang="es"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rCVK3wHmXanRVhSOD65slUleY4xpGirbuapL8lP8Ca8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.weather.gov; manifest-src 'self'; worker-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#49333e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Essenthiam"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><title>Essenthiam Life</title><style>
 *{box-sizing:border-box}body{--bg:#f7efe5;--paper:#fffaf3;--ink:#503b3b;--accent:#a36e79;--soft:#ead5d8;--line:#d9bfc0;margin:0;background:var(--bg);color:var(--ink);font:16px Georgia,serif}body[data-theme=heritage]{--bg:#eae5d7;--paper:#faf5e8;--ink:#263d32;--accent:#733b49;--soft:#d8dfd1;--line:#b5ad90}body[data-theme=french]{--bg:#edf0f1;--paper:#fffdf5;--ink:#344a63;--accent:#587b9d;--soft:#dce6ef;--line:#b8c9d9}header{text-align:center;padding:28px 16px 20px;background:var(--paper);border-bottom:1px solid var(--line)}header h1{font-size:clamp(32px,6vw,48px);font-weight:normal;margin:4px}header small{letter-spacing:5px}header p{font-style:italic;margin:10px}nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--paper);padding:10px 14px;border-radius:8px}button.active,button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:hover{filter:brightness(.96)}main{max-width:1000px;margin:auto;padding:20px}h2,h3{font-weight:normal}h2{font-size:30px;margin-top:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #00000008}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{text-align:left;min-height:100px;background:var(--soft);font-size:20px}.tile small{display:block;font-size:14px;margin-top:8px}label{display:block;margin:12px 0 5px}input:not([type=checkbox]),textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}textarea{min-height:140px;resize:vertical}form button{margin-top:12px}.item{border-top:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}.item p{white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}.muted{opacity:.75;font-size:14px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar button{padding:8px 2px;min-height:44px}.calendar .chosen{outline:2px solid var(--accent)}.calendar span{text-align:center;font-size:12px}.moods{display:flex;gap:6px;flex-wrap:wrap}.moods button{font-size:24px}.ornament{color:var(--accent);font-size:28px}footer{text-align:center;padding:20px;font-size:13px}progress{width:100%;accent-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(max-width:500px){main{padding:12px}.panel{padding:15px}nav button{font-size:13px;padding:8px}.grid{grid-template-columns:1fr 1fr}.tile{font-size:17px;padding:10px}}
 
 body{background-image:repeating-linear-gradient(45deg,transparent 0 22px,#a36e7909 22px 23px);padding-bottom:85px}body[data-theme=heritage]{background-image:repeating-linear-gradient(90deg,transparent 0 4px,#263d3208 4px 5px)}body[data-theme=french]{background-image:radial-gradient(ellipse at center,#587b9d16 1px,transparent 2px);background-size:18px 18px}header{padding:15px 10px 12px;border-bottom:3px double var(--line)}header h1{font-size:34px}header p{font-size:13px;margin:5px}header .ornament{font-size:20px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;flex-wrap:nowrap;overflow-x:auto;justify-content:space-around;padding:8px 4px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}nav button{flex:1;min-width:0;padding:8px 2px;font-size:11px;border:0;background:transparent}nav button span{display:block;font-size:20px;margin-bottom:4px}.panel{box-shadow:0 5px 18px #39291d0c;border-radius:5px 15px 15px 5px;border-left:3px double var(--line)}.tile{min-height:145px;border-radius:5px 12px 12px 5px;position:relative;overflow:hidden;border-left:7px solid var(--accent);background:linear-gradient(135deg,var(--soft),var(--paper));box-shadow:2px 4px 6px #0002}.tile:after{content:'❦';display:block;text-align:right;color:var(--accent);font-size:30px;opacity:.6}.tile small{line-height:1.4}.cover{min-height:125px;border:4px double var(--line);border-left:9px solid var(--accent);background:linear-gradient(120deg,var(--soft),var(--paper));padding:18px;text-align:center;border-radius:4px 12px 12px 4px}.cover b{display:block;font-size:28px;color:var(--accent)}.paperline{background:repeating-linear-gradient(var(--paper) 0 27px,var(--line) 28px,var(--paper) 29px);line-height:29px}.photo{max-width:100%;max-height:240px;border:5px solid var(--paper);box-shadow:0 2px 8px #0002}.stickers{display:flex;gap:5px;flex-wrap:wrap}.stickers button{padding:6px 10px;color:var(--accent);font-size:22px}input[type=range]{accent-color:var(--accent)}.subnav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}.subnav button{font-size:13px}.moods button{font-size:13px;flex:1;padding:9px 3px}.moods button b{display:block;font-size:23px}.hero{background:linear-gradient(130deg,var(--paper),var(--soft));border:4px double var(--line)}@media(max-width:500px){main{padding:12px}.tile{min-height:130px}.panel{padding:15px}nav button{font-size:10px;padding:8px 1px}}
@@ -759,27 +759,56 @@ function oneLocalEmpty(data){
  };
  return Object.entries(s).every(([k,v])=>Object.hasOwn(d,k)?JSON.stringify(v)===JSON.stringify(d[k]):Object.hasOwn(empties,k)&&JSON.stringify(v)===JSON.stringify(empties[k]));
 }
-const oneChunkSize=600000,oneMaxPayload=5400000;
+const oneChunkSize=900000,oneMaxPayload=5400000;
 let oneRemoteCache=null;
 async function oneTextHash(raw){return b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))}
-function oneChunkManifest(raw){
- let v=JSON.parse(raw);
- if(v.format!==3)return null;
- if(!Array.isArray(v.ids)||v.ids.length<2||v.ids.length>9||new Set(v.ids).size!==v.ids.length||!v.ids.every(x=>/^[0-9a-f]{32}-[0-8]$/.test(x))||typeof v.hash!=='string'||!Number.isInteger(v.length)||v.length<=oneChunkSize||v.length>oneMaxPayload)throw Error('Índice de respaldo inválido');
- return v;
+function exactFields(v,names){
+ if(!v||Object.keys(v).length!==names.length||!names.every(n=>Object.hasOwn(v,n)))throw Error('Campos de respaldo inválidos')
+}
+function packedKey(w){
+ exactFields(w,['salt','iv','cipher']);
+ if(!/^[A-Za-z0-9+/]{22}==$/.test(w.salt)||!/^[A-Za-z0-9+/]{16}$/.test(w.iv)||!/^[A-Za-z0-9+/]{64}$/.test(w.cipher))throw Error('Envoltura inválida');
+ return w.salt+w.iv+w.cipher
+}
+function unpackKey(s){
+ const w={salt:s.slice(0,24),iv:s.slice(24,40),cipher:s.slice(40)};
+ packedKey(w);return w
+}
+function wireFields(data){
+ return Object.fromEntries(Object.entries(data).map(([name,value])=>[name,typeof value==='number'?{integerValue:String(value)}:{stringValue:value}]))
+}
+function readFields(fields,names){
+ exactFields(fields,names);
+ const data={};
+ for(const name of names){
+  const numeric=['schema','length','revision'].includes(name),key=numeric?'integerValue':'stringValue';
+  exactFields(fields[name],[key]);
+  const val=fields[name][key];
+  if(typeof val!=='string'||(numeric&&(!/^[1-9][0-9]*$/.test(val)||!Number.isSafeInteger(Number(val)))))throw Error('Tipo de campo inválido');
+  data[name]=numeric?Number(val):val
+ }
+ return data
 }
 async function onePlanWrites(payload,uid,remote){
- if(remote&&!remote.updateTime)throw Error('Falta la versión remota');
- if(payload.length>oneMaxPayload)throw Error('El respaldo supera el límite de 5.4 MB. Exporta una copia cifrada y reduce adjuntos.');
- let path=licenseName('preview/v51/vaults/'+uid),writes=[],root=payload;
- if(payload.length>oneChunkSize){
-  let prefix=Array.from(randomBytes(16),x=>x.toString(16).padStart(2,'0')).join(''),ids=[];
-  for(let i=0;i<payload.length;i+=oneChunkSize){let id=prefix+'-'+ids.length;ids.push(id);writes.push({update:{name:path+'/chunks/'+id,fields:{payload:{stringValue:payload.slice(i,i+oneChunkSize)}}},currentDocument:{exists:false}})}
-  root=JSON.stringify({format:3,ids,length:payload.length,hash:await oneTextHash(payload)});
+ if(remote&&(!remote.updateTime||!Number.isSafeInteger(remote.revision)||!/^[a-f0-9]{32}$/.test(remote.nonce)))throw Error('Falta la versión remota');
+ if(payload.length>oneMaxPayload+1024)throw Error('Respaldo demasiado grande');
+ const v=oneParse(payload),data=JSON.parse(v.data);
+ exactFields(v,['format','wrap','data']);exactFields(v.wrap,['password','recovery']);
+ exactFields(data,['version','salt','iv','cipher']);
+ const {cipher,salt,iv}=data;
+ if(cipher.length>oneMaxPayload)throw Error('El cifrado supera 5,4 MB. Exporta una copia y reduce adjuntos.');
+ if(b64(checkEnvelope(data))!==cipher)throw Error('Codificación inválida');
+ const path=licenseName('preview/v51/vaults/'+uid),writes=[],revision=(remote?.revision||0)+1;
+ const meta={schema:4,revision,previous:remote?.nonce||'',nonce:Array.from(randomBytes(16),x=>x.toString(16).padStart(2,'0')).join(''),
+  password:packedKey(v.wrap.password),recovery:packedKey(v.wrap.recovery),salt,iv,length:cipher.length,digest:await oneTextHash(cipher)};
+ writes.push({update:{name:path,fields:wireFields(meta)},currentDocument:remote?{updateTime:remote.updateTime}:{exists:false}});
+ const count=Math.ceil(cipher.length/oneChunkSize);
+ for(let i=0;i<count;i++){
+  const part=cipher.slice(i*oneChunkSize,(i+1)*oneChunkSize);
+  writes.push({update:{name:path+'/chunks/'+i,fields:{...wireFields({revision}),payload:{bytesValue:part},digest:{bytesValue:b64(await crypto.subtle.digest('SHA-256',bytes(part)))}}}})
  }
- writes.push({update:{name:path,fields:{payload:{stringValue:root}}},currentDocument:remote?{updateTime:remote.updateTime}:{exists:false}});
- for(let id of remote?.chunkIds||[])writes.push({delete:path+'/chunks/'+id});
- return writes;
+ for(let i=count;i<(remote?.chunkCount||0);i++)writes.push({delete:path+'/chunks/'+i});
+ return writes
 }
 async function oneUpload(payload,remote,token,check=()=>{}){
  let session=oneSession;
@@ -794,15 +823,29 @@ async function oneRemote(token){
  let url=oneURL(),session=oneSession,headers={Authorization:'Bearer '+token},r=await fetch(url,{headers,cache:'no-store'});
  if(r.status===404){oneRemoteCache=null;return null}
  if(!r.ok)throw Error(r.status===429?'Cuota temporal agotada. Conserva tu respaldo local.':'No se pudo leer la nube: '+r.status);
- let doc=await r.json(),raw=doc.fields?.payload?.stringValue;
- if(typeof raw!=='string'||!doc.updateTime)throw Error('Respaldo remoto inválido');
+ let doc=await r.json();
+ if(!doc.updateTime||session!==oneSession)throw Error('Versión remota inválida');
  if(oneRemoteCache?.uid===session.localId&&oneRemoteCache.doc.updateTime===doc.updateTime)return oneRemoteCache.doc;
- let manifest=oneChunkManifest(raw);
- if(manifest){
-  let parts=await Promise.all(manifest.ids.map(async id=>{let f=await fetch(url+'/chunks/'+id,{headers,cache:'no-store'});if(!f.ok)throw Error('No se pudo verificar una parte de la copia remota. Reintenta.');let v=(await f.json()).fields?.payload?.stringValue;if(typeof v!=='string'||v.length>oneChunkSize)throw Error('Parte de copia inválida');return v}));
-  raw=parts.join('');if(raw.length!==manifest.length||await oneTextHash(raw)!==manifest.hash)throw Error('La copia remota no coincide; no se modificaron datos');
-  doc.fields.payload.stringValue=raw;doc.chunkIds=manifest.ids;
- }
+ const d=readFields(doc.fields,['schema','revision','previous','nonce','password','recovery','salt','iv','length','digest']);
+ if(d.schema!==4||d.length<24||d.length>oneMaxPayload||d.length%4||!/^[0-9a-f]{32}$/.test(d.nonce)||
+    (d.revision===1?d.previous!=='':!/^[0-9a-f]{32}$/.test(d.previous))||d.previous===d.nonce)throw Error('Índice de respaldo inválido');
+ const wrap={password:unpackKey(d.password),recovery:unpackKey(d.recovery)};
+ const chunkCount=Math.ceil(d.length/oneChunkSize);
+ const parts=await Promise.all(Array.from({length:chunkCount},async(_,i)=>{
+  const f=await fetch(url+'/chunks/'+i,{headers,cache:'no-store'});
+  if(!f.ok)throw Error('Parte de respaldo no disponible');
+  const fields=(await f.json()).fields;
+  exactFields(fields,['revision','payload','digest']);
+  const c={revision:Number(fields.revision.integerValue),payload:fields.payload.bytesValue};
+  if(typeof c.payload!=='string'||c.payload.length>oneChunkSize||
+     b64(await crypto.subtle.digest('SHA-256',bytes(c.payload)))!==fields.digest.bytesValue)throw Error('Parte dañada');
+  if(c.revision!==d.revision||c.payload.length!==Math.min(oneChunkSize,d.length-i*oneChunkSize))throw Error('Versión incompleta. Reintenta.');
+  return c.payload
+ }));
+ const cipher=parts.join(''),data={version:1,salt:d.salt,iv:d.iv,cipher};
+ if(await oneTextHash(cipher)!==d.digest||b64(checkEnvelope(data))!==cipher)throw Error('Respaldo remoto dañado');
+ const raw=JSON.stringify({format:2,wrap,data:JSON.stringify(data)});
+ doc={updateTime:doc.updateTime,revision:d.revision,nonce:d.nonce,chunkCount,fields:{payload:{stringValue:raw}}};
  if(session!==oneSession)throw Error('Sesión cerrada');
  oneRemoteCache={uid:session.localId,doc};
  return doc;
