@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function enabled(uid) {
+      return owner(uid) &&
+        get(/databases/$(database)/documents/previewAccess/$(uid)).data.active == true;
+    }
+    function payload(limit) {
+      let fields = request.resource.data;
+      return fields.keys().hasOnly(['payload']) &&
+        fields.payload is string && fields.payload.size() > 0 && fields.payload.size() <= limit;
+    }
+    match /previewAccess/{uid} {
+      allow get: if owner(uid);
+    }
+    match /preview/v51/vaults/{uid} {
+      allow get: if enabled(uid);
+      allow create, update: if enabled(uid) && payload(600000)
+        && request.resource.data.payload.matches('[{]"format":[23],.*[}]');
+      match /chunks/{part} {
+        allow get: if enabled(uid);
+        allow create: if enabled(uid) && part.matches('[0-9a-f]{32}-[0-8]') && payload(600000);
+        allow delete: if enabled(uid) && part.matches('[0-9a-f]{32}-[0-8]');
+      }
+    }
+  }
+}

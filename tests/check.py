@@ -50,15 +50,18 @@ with sync_playwright() as engine:
     e("change(()=>S.name='Anterior');queue")
     e('navigator.serviceWorker.ready.then(()=>true)')
     until('!!navigator.serviceWorker.controller')
+    e("caches.open('production-sentinel').then(()=>true)")
+    e("caches.open('essenthiam-preview-51:other:rc1').then(()=>true)")
     Quiet.legacy=False
     e('navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
-    until("async()=> (await caches.keys()).includes('essenthiam-preview-51-rc2') && !(await caches.keys()).includes('essenthiam-preview-51-rc1')")
+    until("async()=> (await caches.keys()).includes('essenthiam-preview-51:'+location.origin+'/:rc3') && !(await caches.keys()).includes('essenthiam-preview-51-rc1')")
     p.reload()
     p.fill('#vp','Incorrecta-2026')
     p.click('#vaultform button')
     until("!!$('#verror').textContent")
     unlock()
     assert e("S.name==='Anterior'&&!cloudReady()")
+    assert e("async()=>await caches.has('production-sentinel')&&await caches.has('essenthiam-preview-51:other:rc1')")
     print('upgrade OK')
     e("go('Diario')")
     for title in ['Prueba','Cambio']:
@@ -85,6 +88,13 @@ with sync_playwright() as engine:
       document.querySelector('[data-custom="--bannerInk"]').value='#ffefdc';
       $('#flSaveCustom').click()}''')
     assert e("getComputedStyle($('header h1')).color==='rgb(255, 239, 220)'")
+    reports=e(Path('tests/forms.js').read_text())
+    assert len(reports)>=52 and all(r[1] and not r[2] and not r[3] for r in reports), [r for r in reports if r[1:]!=[True,[],[]]]
+    assert e('''async()=>{await queue;const copy=await unseal(lastVault,'Ficticio-2026-prueba');
+      return JSON.stringify(copy.data)===JSON.stringify({state:S,drafts})}''')
+    print(len(reports),'forms OK')
+    e(Path('tests/resilience.js').read_text())
+    print('quota, recovery and conflicts OK')
     state=e(Path('tests/modules.js').read_text())
     print('modules OK')
     e(Path('tests/sync.js').read_text(),state)
