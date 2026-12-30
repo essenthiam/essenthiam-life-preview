@@ -1,4 +1,4 @@
-const CACHE='essenthiam-preview-51-rc1';
+const CACHE='essenthiam-preview-51-rc2';
 const ASSETS=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./drive.html','./drive.js'];
 const urls=new Map(ASSETS.map(path=>[new URL(path,self.registration.scope).pathname,new URL(path,self.registration.scope).href]));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(new URL(u,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
  if(u.pathname===scope.pathname&&e.request.mode==='navigate')target=new URL('./index.html',self.registration.scope).href;
  if(!target)return;
  e.respondWith((async()=>{let c=await caches.open(CACHE);try{
-   let r=await fetch(e.request,{cache:'no-store'});if(r.ok){try{await c.put(target,r.clone())}catch{}return r}return (await c.match(target))||r;
+   let r=await fetch(e.request,{cache:'no-store'});if(r.ok&&!r.redirected&&r.status===200){try{await c.put(target,r.clone())}catch{}return r}return (await c.match(target))||r;
   }catch(err){let hit=await c.match(target);return hit||Response.error()}
  })());
 });
