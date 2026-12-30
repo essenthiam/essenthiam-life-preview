@@ -1,6 +1,6 @@
 {
-  "name": "Essenthiam Life",
-  "short_name": "Essenthiam",
+  "name": "Essenthiam Life Preview",
+  "short_name": "Essenthiam Preview",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",
