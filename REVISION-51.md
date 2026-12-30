@@ -37,7 +37,9 @@ La candidata está destinada a una base nueva. No convierte ni borra documentos 
 
 ### Activación independiente
 
-Activar-Preview.ipynb incorpora la lógica de activación en dos formularios. Descarga diez archivos estáticos de la revisión a96d4bb y verifica sus hashes antes de solicitar acceso a Google. El cuaderno no permite escoger un proyecto existente. La creación debe devolver el ID recién generado y se comprueba de nuevo el número de proyecto. Se requiere confirmación manual de Spark. El asistente no asocia cuentas de facturación. La autorización de Google es amplia y debe limitarse a una sesión de Colab de confianza. Los siete escenarios de prueba simulan las API de Google, sin aprovisionar ni modificar ningún recurso.
+El proyecto el51-890a29e26a-preview ya existe. Esther confirmó Firebase activado manualmente, plan Spark y dos cuentas ficticias. El cuaderno anterior omitía el proyecto de cuota y descartaba ErrorInfo al recibir un 403. La causa exacta del rechazo de Google no quedó registrada. El asistente 3ce493e fija el destino en Colab, ADC y la cabecera x-goog-user-project, solicita el ámbito cloud-platform y comprueba permisos mediante testIamPermissions y la lectura efectiva de Firebase. Si Firebase Management API está desactivada, solo intenta habilitarla tras comprobar la identidad del proyecto consumidor. No crea proyectos ni modifica IAM o facturación.
+
+La reanudación comprueba recursos existentes, verifica la configuración web, evita duplicar las reglas ya publicadas y conserva el estado de los accesos. Se comprueban diez archivos de a96d4bb mediante SHA-256. Las pruebas locales no sustituyen la autorización de la cuenta administradora. El acceso y la publicación reales siguen pendientes.
 
 Las rutas nuevas no leen las bóvedas remotas de la aplicación anterior. El mecanismo previsto para migrar entre orígenes es el respaldo cifrado. Las sesiones y credenciales biométricas son específicas del origen. La desactivación de un UID impide consultas posteriores protegidas y no borra los datos locales ya entregados.
 
@@ -47,7 +49,7 @@ Ejecutar `python tests/run.py` desde la raíz con Python 3, Playwright, Chromium
 
 | Prueba | Evidencia y alcance |
 |---|---|
-| Asistente | Siete escenarios con API simulada. Alta correcta, colisión, proyecto incorrecto, reglas sin confirmar, destino de subida ajeno, falta de confirmación Spark y UID repetidos |
+| Asistente | 15 escenarios de reanudación con servicios simulados y prueba de ambos bloques, incluida la invalidación de la sesión tras un error de cuota |
 | Paquete | CLI simulada, identidad de proyecto y aplicación, archivos inesperados, destino de publicación y CSP |
 | Reglas | 88 aserciones REST, incluidas preparación y comprobaciones de dos identidades, acceso anónimo, terceros, desactivación, licencias y tamaños de fragmento |
 | Integración | Dos perfiles de Chromium, Auth simulada y Firestore emulado. Escritura de fragmentos cifrados, descarga, sustitución por copia pequeña y rechazo de una versión obsoleta |
@@ -60,7 +62,7 @@ Las pruebas de formularios cubren envíos representativos de las variantes ident
 
 ## Pendientes de integración real
 
-Quedan pendientes la creación y verificación del plan Spark, Auth con renovación real de tokens, publicación y límites del servicio real. La prueba de cuota local no representa los límites diarios de Firestore. También faltan Android y autenticadores físicos, instalación de la PWA y comprobación visual en hardware real.
+Quedan pendientes la confirmación de acceso desde Colab, Auth con renovación real de tokens, publicación y límites del servicio real. La prueba de cuota local no representa los límites diarios de Firestore. También faltan Android y autenticadores físicos, instalación de la PWA y comprobación visual en hardware real.
 
 ## Rendimiento histórico de la fase 2
 

@@ -1,39 +1,44 @@
-# Esther · Activar Essenthiam Life 5.1 Preview
+# Esther · Reanudar la publicación después del 403
 
-[**Abrir el asistente de activación en Google Colab**](https://colab.research.google.com/github/essenthiam/essenthiam-life-preview/blob/1d3a95c61150a18041f9a7edef59e16536296cd8/Activar-Preview.ipynb)
+**Único proyecto autorizado** `el51-890a29e26a-preview`. Ya existen Firebase, el plan Spark y las dos cuentas de prueba. No repitas el alta ni ejecutes el cuaderno anterior.
 
-Haz la activación desde una computadora. Después podrás probarla en el teléfono. Solo necesitas el navegador y tu cuenta de Google. No tienes que instalar programas ni escribir comandos.
+[**Abrir el nuevo asistente de reanudación en Colab**](https://colab.research.google.com/github/essenthiam/essenthiam-life-preview/blob/3ce493edf293acb6610672120eed5af2335ecb4f/Activar-Preview.ipynb)
 
-**Presupuesto de $0.** Usa Colab gratuito y Firebase Spark. No vincules facturación, no elijas Blaze y no aceptes ofertas de pago. Usa exclusivamente datos ficticios. El asistente se ha probado con respuestas simuladas de Google. La primera activación real todavía está pendiente.
+## 1. Cierra la sesión técnica anterior
 
-## 1. Prepara tu cuenta
+1. En el cuaderno anterior selecciona **Entorno de ejecución → Desconectar y eliminar entorno de ejecución**. Esto elimina la máquina temporal de Colab. El proyecto y las cuentas se conservan. Cierra esa pestaña.
+2. Abre [la consola del proyecto de prueba](https://console.firebase.google.com/project/el51-890a29e26a-preview/overview). Comprueba que figura **Spark**. Fíjate en la cuenta de Google del avatar. Es la cuenta administradora con la que activaste Firebase, distinta de las dos cuentas ficticias.
+3. Abre el enlace del nuevo asistente. Si usas varias cuentas, abre ambos enlaces en un perfil del navegador que solo tenga la administradora. El título debe decir **Reanudar Essenthiam Life 5.1**. Si ves una opción para crear un proyecto, cierra el cuaderno, es el anterior.
 
-1. Abre [Firebase Console](https://console.firebase.google.com/) e inicia sesión. Si Google te presenta sus condiciones, léelas y decide si las aceptas. No abras ninguno de tus proyectos actuales. No crees un proyecto manualmente.
-2. Abre el [asistente de esta candidata](https://colab.research.google.com/github/essenthiam/essenthiam-life-preview/blob/1d3a95c61150a18041f9a7edef59e16536296cd8/Activar-Preview.ipynb). Mantén esta pestaña abierta hasta el final. No uses **Ejecutar todas**.
-3. Google puede avisarte de que el cuaderno procede de GitHub. Verifica el repositorio **essenthiam/essenthiam-life-preview** y la revisión **1d3a95c**. Puedes consultar el [contenido del asistente](https://github.com/essenthiam/essenthiam-life-preview/blob/1d3a95c61150a18041f9a7edef59e16536296cd8/Activar-Preview.ipynb) antes de autorizarlo.
+## 2. Pulsa ▶ en «Conectar y diagnosticar el proyecto existente»
 
-## 2. Primer botón · Crear
+Usa el entorno gratuito de Colab. Si Google avisa de que el archivo procede de GitHub, verifica la [revisión 3ce493e](https://github.com/essenthiam/essenthiam-life-preview/blob/3ce493edf293acb6610672120eed5af2335ecb4f/Activar-Preview.ipynb). Autoriza en la ventana de Google la cuenta administradora. El permiso de Google Cloud es amplio. El asistente limita el destino al proyecto de prueba y no otorga roles.
 
-1. En **1 · Crear un proyecto de prueba nuevo**, marca **crear** y pulsa **▶** a la izquierda. Si aparece **Conectar**, usa el entorno gratuito estándar.
-2. Google solicitará autorización para gestionar recursos de Cloud en tu cuenta. Es un permiso amplio. Continúa solo desde el enlace verificado. Si te pide una contraseña, introdúcela exclusivamente en el inicio de sesión de Google. No la escribas en el cuaderno ni la envíes a nadie.
-3. Espera los tres enlaces. Guarda el ID mostrado, que empieza por **el51-** y termina en **-preview**. El asistente lo elige al azar. No admite el ID de un proyecto anterior.
-4. Abre el primer enlace en otra pestaña. Confirma que el ID coincide y que aparece **Spark**. Si no puedes confirmarlo, detente.
+El asistente fija el proyecto al que se atribuyen las llamadas de Google. Esto no activa facturación. Comprueba el acceso y puede habilitar Firebase Management API si Google confirma que está desactivada en el proyecto autorizado.
 
-## 3. Habilita dos cuentas de prueba
+**Espera a ver «Acceso a Firebase confirmado para el51-890a29e26a-preview».** Si aparece «DETENIDO», usa la tabla del apartado 4. No pulses el segundo botón todavía.
 
-Los enlaces exactos de estas pantallas aparecerán en el primer bloque cuando exista el proyecto.
+## 3. Pulsa ▶ en «Reanudar la publicación» solo tras la confirmación
 
-1. Abre el segundo enlace. En **Authentication → Comenzar → Método de acceso**, elige **Correo electrónico/contraseña**. Activa la primera opción y pulsa **Guardar**. Deja desactivado el acceso mediante enlace sin contraseña.
-2. Abre el tercer enlace. En **Usuarios → Agregar usuario**, crea dos cuentas de prueba. Puedes usar **ensayo1@example.com** y **ensayo2@example.com**. Usa contraseñas diferentes de al menos 12 caracteres, exclusivas de esta prueba. Guárdalas en privado.
-3. En la tabla **Usuarios** copia el valor de la columna **UID de usuario** de cada cuenta. Son dos identificadores distintos. No copies direcciones de correo, contraseñas ni códigos de recuperación.
+1. Abre [Authentication → Usuarios](https://console.firebase.google.com/project/el51-890a29e26a-preview/authentication/users). Copia el **UID de usuario** de cada una de las dos cuentas de prueba existentes. No crees nuevas cuentas.
+2. Pega los dos UID distintos en **UID_1** y **UID_2**. No pegues contraseñas, correos, códigos de recuperación ni claves.
+3. Si aún no hay [base de Firestore](https://console.firebase.google.com/project/el51-890a29e26a-preview/firestore), elige la región definitiva. **us-east1** corresponde a Carolina del Sur, **europe-west1** a Bélgica y **southamerica-east1** a São Paulo. Si la base ya existe se conserva su región.
+4. Marca **Spark_confirmado** y pulsa ▶ una sola vez. El asistente prepara los servicios necesarios, reutiliza la aplicación web y la base o las crea si faltan, publica las reglas de Preview y configura los dos accesos. Las reglas de prueba sustituirán las anteriores de esa base si difieren. No se reactivan accesos suspendidos.
+5. Espera a ver **Abre tu candidata**. Solo entonces abre [la PWA de prueba](https://el51-890a29e26a-preview.web.app) y comprueba [Hosting](https://console.firebase.google.com/project/el51-890a29e26a-preview/hosting). Usa la misma dirección en ambos dispositivos.
+6. Desconecta y elimina el entorno temporal de Colab. No compartas el cuaderno con resultados. Puedes revisar los [permisos de tu cuenta de Google](https://myaccount.google.com/connections).
 
-## 4. Segundo botón · Publicar
+## 4. Si Google vuelve a rechazar la operación
 
-1. Regresa al mismo cuaderno. En **2 · Publicar la candidata**, pega cada identificador en su campo **UID_1** y **UID_2**.
-2. Elige la región donde se guardarán los datos de prueba. **us-east1** corresponde a Carolina del Sur, **europe-west1** a Bélgica y **southamerica-east1** a São Paulo. Esta decisión es permanente para la base.
-3. Si verificaste Spark, marca **Spark_confirmado** y pulsa **▶** una sola vez. El asistente prepara la base, publica las reglas, habilita los dos UID y publica la aplicación en Firebase Hosting clásico.
-4. Espera **Abre tu candidata**. Guarda el enlace que termina en **-preview.web.app** y el enlace de gestión de cuentas. Abre exactamente esa dirección en todos los dispositivos. No uses la dirección anterior de Essenthiam.
-5. Al terminar, en Colab elige **Entorno de ejecución → Desconectar y eliminar entorno de ejecución**. No compartas el cuaderno con sus resultados. Puedes revisar los [permisos de tu cuenta de Google](https://myaccount.google.com/connections).
+| Resultado | Acción |
+|---|---|
+| `USER_PROJECT_DENIED`, `SERVICE_USAGE_DENIED` o `CONSUMER_INVALID` | Comprueba la cuenta en [IAM del proyecto](https://console.cloud.google.com/iam-admin/iam?project=el51-890a29e26a-preview). Si falta `serviceusage.services.use`, pide al administrador que revise **Consumidor de Service Usage** (`roles/serviceusage.serviceUsageConsumer`) solo para esa cuenta y proyecto. |
+| `ACCESS_TOKEN_SCOPE_INSUFFICIENT` o 401 | Elimina el entorno temporal, vuelve a abrir el asistente y autoriza la cuenta correcta. Si Google bloquea el consentimiento, consulta al administrador de la organización. |
+| `SERVICE_DISABLED` | Abre el enlace del servicio indicado en el error. Para [Firebase Management API](https://console.cloud.google.com/apis/library/firebase.googleapis.com?project=el51-890a29e26a-preview) o [Service Usage API](https://console.cloud.google.com/apis/library/serviceusage.googleapis.com?project=el51-890a29e26a-preview), confirma el proyecto y pulsa **Habilitar** solo si está desactivada. Espera unos minutos y repite el bloque 1. |
+| `IAM_PERMISSION_DENIED` o `PERMISSION_DENIED` | Comprueba que tienes acceso al [proyecto exacto](https://console.firebase.google.com/project/el51-890a29e26a-preview/settings/iam). El administrador debe revisar el permiso indicado. `firebase.projects.get` permite consultar el proyecto. Publicar requiere permisos adicionales. No concedas el rol Propietario para probar. |
+| `SECURITY_POLICY_VIOLATED` o `ORG_RESTRICTION_VIOLATION` | Consulta al administrador de la organización. No desactives las protecciones. |
+| 429 o aviso de pago | Espera a que se restablezca la cuota gratuita. No vincules facturación ni cambies a Blaze. |
+
+Si el error continúa, comparte únicamente la línea con el código, el servicio, el motivo y el permiso indicado. No compartas tokens, capturas de usuarios ni el contenido de la sesión. Si la publicación se interrumpió, vuelve al bloque 1 del mismo asistente. Si el aviso dice que Google sigue procesando una operación, repite el mismo bloque en la misma sesión.
 
 ## 5. Prueba física
 
@@ -44,8 +49,4 @@ Los enlaces exactos de estas pantallas aparecerán en el primer bloque cuando ex
 - **Privacidad.** Abre un perfil de navegador distinto y vacío para la segunda cuenta. Comprueba que no aparezcan los registros de la primera.
 - **Compatibilidad.** Prueba únicamente un respaldo anterior de datos ficticios en un perfil vacío. El nuevo dominio no importa automáticamente el almacenamiento ni el acceso biométrico anterior.
 
-## Si algo se detiene
-
-Si aparece un error, falta un enlace, se interrumpe Colab o se pide pagar, **no vuelvas a crear el proyecto**. Conserva su ID y el texto del error sin datos privados. Si el mensaje indica explícitamente que Google aún está procesando una operación, pulsa el mismo botón en la misma sesión. Para cualquier otro error, comparte con Dante solo el paso y el mensaje, sin credenciales. La cuenta de Google puede tener restricciones de permisos o de creación de proyectos.
-
-Para detener las pruebas abre el enlace de gestión del segundo bloque. En **Firestore Database → Datos → previewAccess**, cambia el campo **active** de ambos documentos al valor booleano **false**. Esto no borra las copias locales. Conserva los respaldos. Si necesitas retirar el sitio usa la sección **Hosting** únicamente dentro del proyecto nuevo. No toques producción ni las cuentas de las fundadoras.
+Para suspender las pruebas, en [Firestore → Datos → previewAccess](https://console.firebase.google.com/project/el51-890a29e26a-preview/firestore/data/~2FpreviewAccess) cambia el campo **active** de los dos documentos a **false**. Esto conserva las copias locales. No toques producción ni las cuentas de las fundadoras.
