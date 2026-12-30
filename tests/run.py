@@ -47,3 +47,4 @@ with tempfile.TemporaryDirectory() as temp:
             process.wait(timeout=30)
 for script in ['check','performance']:
     subprocess.run([sys.executable,'-u','tests/'+script+'.py'],check=True)
+subprocess.run([sys.executable,'-u','tests/migration.py'],check=True)
