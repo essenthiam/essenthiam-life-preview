@@ -40,8 +40,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--project',required=True)
     parser.add_argument('--app',required=True)
-    parser.add_argument('--publish',action='store_true',help='Publicar únicamente en el proyecto nuevo de pruebas')
+    parser.add_argument('--publish',action='store_true',help='Publicar únicamente en el proyecto autorizado de Preview')
     args = parser.parse_args()
+    if args.publish and args.project!='el51-890a29e26a-preview':
+        raise ValueError('Publicación bloqueada fuera del proyecto autorizado')
     if (ROOT/'.firebaserc').exists():
         raise ValueError('Usa una copia limpia sin alias de proyectos')
     check_target(args.project,args.app)

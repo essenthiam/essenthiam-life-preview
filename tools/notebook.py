@@ -19,10 +19,8 @@ for name in (*ASSETS,'firestore.rules','firebase.json'):
 
 build=Path('tools/build.py').read_text()
 logic=Path('tools/activate.py').read_text().replace('from tools.build import render','')
-start="""#@title 1 · Crear un proyecto de prueba nuevo
-crear = False #@param {type:"boolean"}
-if not crear:
-    raise ValueError('Marca crear para autorizar un proyecto nuevo sin facturación.')
+start="""#@title 1 · Conectar y diagnosticar el proyecto existente
+preview=None
 import base64
 import requests
 import google.auth
@@ -39,20 +37,29 @@ for name,digest in HASHES.items():
     if hashlib.sha256(response.content).hexdigest()!=digest:
         raise RuntimeError('El paquete ha cambiado. Detente.')
     files[name]=response.content
-if 'preview' not in globals():
-    auth.authenticate_user()
-    credentials,_=google.auth.default()
-    preview=Preview(AuthorizedSession(credentials))
-preview.create()
+try:
+    candidate=connect(auth,google.auth,AuthorizedSession)
+    candidate.diagnose()
+    preview=candidate
+except (GoogleError,RuntimeError) as exc:
+    print('DETENIDO ·',exc)
+except Exception as exc:
+    print('DETENIDO ·',type(exc).__name__,'· Vuelve a autorizar Google en un entorno nuevo de Colab. No compartas credenciales.')
 """
-finish="""#@title 2 · Publicar la candidata en el nuevo proyecto
+finish="""#@title 2 · Reanudar la publicación de el51-890a29e26a-preview
 Spark_confirmado = False #@param {type:"boolean"}
 Region = "us-east1" #@param ["us-east1","europe-west1","southamerica-east1"]
 UID_1 = "" #@param {type:"string"}
 UID_2 = "" #@param {type:"string"}
-if 'preview' not in globals():
-    raise RuntimeError('La sesión anterior terminó. No crees otro proyecto. Consulta la guía.')
-preview.publish(files,Region,[UID_1.strip(),UID_2.strip()],Spark_confirmado)
+if globals().get('preview') is None or getattr(preview,'project',None)!='el51-890a29e26a-preview':
+    print('DETENIDO · Completa primero el diagnóstico del bloque 1.')
+else:
+    try:
+        preview.publish(files,Region,[UID_1.strip(),UID_2.strip()],Spark_confirmado)
+    except (GoogleError,RuntimeError,ValueError) as exc:
+        print('DETENIDO ·',exc)
+    except Exception as exc:
+        print('DETENIDO ·',type(exc).__name__,'· Vuelve a conectar en el bloque 1. No compartas credenciales.')
 """
 def cell(kind,text):
     data={'cell_type':kind,'metadata':{},'source':text.splitlines(True)}
@@ -62,9 +69,9 @@ def cell(kind,text):
     return data
 
 book={'nbformat':4,'nbformat_minor':0,'metadata':{'kernelspec':{'name':'python3','display_name':'Python 3'},
-      'colab':{'name':'Essenthiam Preview · Activación gratuita','provenance':[]}},
-      'cells':[cell('markdown','''# Essenthiam Life · Activar Preview
-Usa solo el entorno gratuito de Colab. No selecciones “Ejecutar todas”. Marca **crear** y pulsa ▶ en el primer bloque. Google te pedirá autorización. El asistente genera un proyecto nuevo y no acepta el ID de otro proyecto. No escribas contraseñas ni claves aquí.'''),
+      'colab':{'name':'Essenthiam Preview · Reanudar publicación','provenance':[]}},
+      'cells':[cell('markdown','''# Reanudar Essenthiam Life 5.1
+**Destino único: el51-890a29e26a-preview.** No se crean proyectos, usuarios ni cuentas de facturación. En el entorno gratuito, pulsa ▶ en el bloque 1 y elige la misma cuenta de Google con la que administras este proyecto. El asistente comprueba el acceso y puede habilitar Firebase Management API si Google confirma que está desactivada en este proyecto. No concede roles.'''),
       cell('code',start),cell('markdown','''## Antes del segundo botón
-Usa los enlaces que aparecen arriba. Verifica **Spark**, activa Correo/contraseña y crea dos cuentas ficticias. Copia sus UID públicos abajo. Selecciona la región definitiva y marca Spark confirmado. Pulsa ▶ una sola vez. No compartas la copia del cuaderno con resultados.'''),cell('code',finish)]}
+Continúa solo si aparece **Acceso a Firebase confirmado**. Verifica [Spark](https://console.firebase.google.com/project/el51-890a29e26a-preview/overview) y copia los UID de las [dos cuentas ficticias existentes](https://console.firebase.google.com/project/el51-890a29e26a-preview/authentication/users). No introduzcas contraseñas. Selecciona la región si aún no hay base, marca Spark confirmado y pulsa ▶ para publicar las reglas y la PWA de prueba. Si aparece DETENIDO, revisa la guía. No compartas el cuaderno con resultados.'''),cell('code',finish)]}
 Path('Activar-Preview.ipynb').write_text(json.dumps(book,ensure_ascii=False,indent=1)+'\n')

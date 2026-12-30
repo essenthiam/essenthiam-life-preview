@@ -8,7 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from tools import build
 
-project='el51-test51-preview'
+project='el51-890a29e26a-preview'
 app='1:12345:web:abcdef'
 cfg=dict(projectId=project,appId=app,apiKey='AIza'+'a'*35,messagingSenderId='12345')
 assets={'index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png',
@@ -26,6 +26,15 @@ with TemporaryDirectory() as tmp:
         assert {p.name for p in out.iterdir()}==assets
         assert build.hash_script((out/'index.html').read_text())==(out/'index.html').read_text()
         sys.argv.append('--publish')
+        sys.argv[2]='el51-other9-preview'
+        try:
+            build.main()
+        except ValueError as exc:
+            assert 'bloqueada' in str(exc)
+        else:
+            raise AssertionError('foreign project')
+        deploy.assert_not_called()
+        sys.argv[2]=project
         build.main()
         deploy.assert_called_once_with(['firebase','deploy','--project',project,'--config','firebase.json',
                                         '--only','firestore:rules,hosting','--non-interactive'],cwd=build.ROOT,check=True)
