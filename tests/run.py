@@ -10,6 +10,7 @@ import time
 import urllib.request
 
 subprocess.run([sys.executable,'tests/build.py'],check=True)
+subprocess.run([sys.executable,'tests/activation.py'],check=True)
 version='1.19.8'
 digest='9d43599ed6151199e8d604dc87fac51218e49e5f3a48519b1ae560bbe5e3382d'
 url=f'https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v{version}.jar'
